@@ -150,12 +150,19 @@ jobs:
           summary = json.load(open("build/coverage/summary.json"))
           table = ["| Coverage | Covered | Total | Percent |", "|---|---|---|---|"]
           for kind, label in (("line", "lines"), ("function", "functions"), ("condition", "conditions")):
-              percent = summary[f"{kind}_percent"]
-              color = "brightgreen" if percent >= 90 else "yellow" if percent >= 75 else "red"
-              badge = {"schemaVersion": 1, "label": f"{kind} coverage", "message": f"{percent:.1f}%", "color": color}
+              covered = summary.get(f"{kind}_covered", 0)
+              total = summary.get(f"{kind}_total", 0)
+              if total > 0:
+                  percent = 100.0 * covered / total
+                  message = f"{percent:.1f}%"
+                  color = "brightgreen" if percent >= 90 else "yellow" if percent >= 75 else "red"
+              else:
+                  message = "none"
+                  color = "lightgrey"
+              badge = {"schemaVersion": 1, "label": f"{kind} coverage", "message": message, "color": color}
               with open(f"build/coverage/badges/coverage-{label}.json", "w") as file:
                   json.dump(badge, file)
-              table.append(f"| {label.capitalize()} | {summary[f'{kind}_covered']} | {summary[f'{kind}_total']} | {percent:.1f}% |")
+              table.append(f"| {label.capitalize()} | {covered} | {total} | {message} |")
 
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as file:
               file.write("\n".join(table) + "\n\nThe detailed report is in the coverage artifact of this run.\n")
