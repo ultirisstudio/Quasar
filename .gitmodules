@@ -1,0 +1,6 @@
+[submodule "external/doctest"]
+	path = external/doctest
+	url = https://github.com/doctest/doctest
+[submodule "external/doxygen-awesome-css"]
+	path = external/doxygen-awesome-css
+	url = https://github.com/jothepro/doxygen-awesome-css.git

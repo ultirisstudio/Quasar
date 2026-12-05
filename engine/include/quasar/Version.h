@@ -1,0 +1,13 @@
+#pragma once
+
+/// \file
+/// \brief Contains the version of Quasar.
+/// \author Kurogenshi
+/// \date 2026-10-19
+
+namespace Quasar
+{
+    /// @brief Returns the version of Quasar as a string.
+    /// @note The version is defined in the QUASAR_VERSION macro.
+    const char* GetVersionString();
+}

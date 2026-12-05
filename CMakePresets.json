@@ -1,0 +1,169 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "inherits": "base",
+      "architecture": { "value": "x64", "strategy": "set" },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "enableClangTidyCodeAnalysis": true,
+          "enableMicrosoftCodeAnalysis": false
+        }
+      }
+    },
+    {
+      "name": "windows-debug",
+      "displayName": "Windows Debug (MSVC)",
+      "inherits": "windows-base"
+    },
+    {
+      "name": "windows-release",
+      "displayName": "Windows Release (MSVC)",
+      "inherits": "windows-base"
+    },
+    {
+      "name": "linux-base",
+      "hidden": true,
+      "inherits": "base",
+      "generator": "Ninja",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    },
+    {
+      "name": "linux-gcc-base",
+      "hidden": true,
+      "inherits": "linux-base",
+      "cacheVariables": { "CMAKE_C_COMPILER": "gcc", "CMAKE_CXX_COMPILER": "g++" }
+    },
+    {
+      "name": "linux-clang-base",
+      "hidden": true,
+      "inherits": "linux-base",
+      "cacheVariables": { "CMAKE_C_COMPILER": "clang", "CMAKE_CXX_COMPILER": "clang++" }
+    },
+    {
+      "name": "linux-gcc-debug",
+      "displayName": "Linux Debug (GCC)",
+      "inherits": "linux-gcc-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "linux-gcc-release",
+      "displayName": "Linux Release (GCC)",
+      "inherits": "linux-gcc-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "linux-clang-debug",
+      "displayName": "Linux Debug (Clang)",
+      "inherits": "linux-clang-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "linux-clang-release",
+      "displayName": "Linux Release (Clang)",
+      "inherits": "linux-clang-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "windows-asan",
+      "displayName": "Windows Debug with ASan (MSVC)",
+      "inherits": "windows-base",
+      "cacheVariables": { "QUASAR_SANITIZERS": "address" }
+    },
+    {
+      "name": "linux-gcc-asan",
+      "displayName": "Linux Debug with ASan and UBSan (GCC)",
+      "inherits": "linux-gcc-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "QUASAR_SANITIZERS": "address;undefined" }
+    },
+    {
+      "name": "linux-gcc-tsan",
+      "displayName": "Linux Debug with TSan and UBSan (GCC)",
+      "inherits": "linux-gcc-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "QUASAR_SANITIZERS": "thread;undefined" }
+    },
+    {
+      "name": "linux-clang-asan",
+      "displayName": "Linux Debug with ASan and UBSan (Clang)",
+      "inherits": "linux-clang-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "QUASAR_SANITIZERS": "address;undefined" }
+    },
+    {
+      "name": "linux-clang-tsan",
+      "displayName": "Linux Debug with TSan and UBSan (Clang)",
+      "inherits": "linux-clang-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "QUASAR_SANITIZERS": "thread;undefined" }
+    },
+    {
+      "name": "linux-gcc-coverage",
+      "displayName": "Linux Debug with code coverage (GCC 14)",
+      "inherits": "linux-gcc-base",
+      "cacheVariables": { "CMAKE_C_COMPILER": "gcc-14", "CMAKE_CXX_COMPILER": "g++-14", "CMAKE_BUILD_TYPE": "Debug", "QUASAR_COVERAGE": "ON" }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-build-base",
+      "hidden": true,
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "linux-build-base",
+      "hidden": true,
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    },
+    { "name": "windows-debug",       "inherits": "windows-build-base", "configurePreset": "windows-debug",   "configuration": "Debug" },
+    { "name": "windows-release",     "inherits": "windows-build-base", "configurePreset": "windows-release", "configuration": "Release" },
+    { "name": "linux-gcc-debug",     "inherits": "linux-build-base",   "configurePreset": "linux-gcc-debug" },
+    { "name": "linux-gcc-release",   "inherits": "linux-build-base",   "configurePreset": "linux-gcc-release" },
+    { "name": "linux-clang-debug",   "inherits": "linux-build-base",   "configurePreset": "linux-clang-debug" },
+    { "name": "linux-clang-release", "inherits": "linux-build-base",   "configurePreset": "linux-clang-release" },
+    { "name": "windows-asan",        "inherits": "windows-build-base", "configurePreset": "windows-asan",    "configuration": "Debug" },
+    { "name": "linux-gcc-asan",      "inherits": "linux-build-base",   "configurePreset": "linux-gcc-asan" },
+    { "name": "linux-gcc-tsan",      "inherits": "linux-build-base",   "configurePreset": "linux-gcc-tsan" },
+    { "name": "linux-clang-asan",    "inherits": "linux-build-base",   "configurePreset": "linux-clang-asan" },
+    { "name": "linux-clang-tsan",    "inherits": "linux-build-base",   "configurePreset": "linux-clang-tsan" },
+    { "name": "linux-gcc-coverage",  "inherits": "linux-build-base",   "configurePreset": "linux-gcc-coverage" }
+  ],
+  "testPresets": [
+    {
+      "name": "test-base",
+      "hidden": true,
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error", "jobs": 4 }
+    },
+    {
+      "name": "windows-test-base",
+      "hidden": true,
+      "inherits": "test-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "linux-test-base",
+      "hidden": true,
+      "inherits": "test-base",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    },
+    { "name": "windows-debug",       "inherits": "windows-test-base", "configurePreset": "windows-debug",   "configuration": "Debug" },
+    { "name": "windows-release",     "inherits": "windows-test-base", "configurePreset": "windows-release", "configuration": "Release" },
+    { "name": "linux-gcc-debug",     "inherits": "linux-test-base",   "configurePreset": "linux-gcc-debug" },
+    { "name": "linux-gcc-release",   "inherits": "linux-test-base",   "configurePreset": "linux-gcc-release" },
+    { "name": "linux-clang-debug",   "inherits": "linux-test-base",   "configurePreset": "linux-clang-debug" },
+    { "name": "linux-clang-release", "inherits": "linux-test-base",   "configurePreset": "linux-clang-release" },
+    { "name": "windows-asan",        "inherits": "windows-test-base", "configurePreset": "windows-asan",    "configuration": "Debug" },
+    { "name": "linux-gcc-asan",      "inherits": "linux-test-base",   "configurePreset": "linux-gcc-asan" },
+    { "name": "linux-gcc-tsan",      "inherits": "linux-test-base",   "configurePreset": "linux-gcc-tsan" },
+    { "name": "linux-clang-asan",    "inherits": "linux-test-base",   "configurePreset": "linux-clang-asan" },
+    { "name": "linux-clang-tsan",    "inherits": "linux-test-base",   "configurePreset": "linux-clang-tsan" },
+    { "name": "linux-gcc-coverage",  "inherits": "linux-test-base",   "configurePreset": "linux-gcc-coverage" }
+  ]
+}
